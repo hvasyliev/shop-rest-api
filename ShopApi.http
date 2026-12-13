@@ -1,0 +1,106 @@
+@ShopApi_HostAddress = https://localhost:7150
+
+### Check API availability
+GET {{ShopApi_HostAddress}}/api/health
+
+### Check database connection
+GET {{ShopApi_HostAddress}}/api/health/database
+
+### Get all goods
+GET {{ShopApi_HostAddress}}/api/goods
+
+### Get product details
+GET {{ShopApi_HostAddress}}/api/goods/1
+
+### Get product without sales
+GET {{ShopApi_HostAddress}}/api/goods/5
+
+### Get non-existing product
+GET {{ShopApi_HostAddress}}/api/goods/999
+
+### Get all departments
+GET {{ShopApi_HostAddress}}/api/departments
+
+### Get all workers
+GET {{ShopApi_HostAddress}}/api/workers
+
+### Get all sales
+GET {{ShopApi_HostAddress}}/api/sales
+
+### Count goods below average price
+GET {{ShopApi_HostAddress}}/api/goods/count-below-average
+
+### Count goods below specified price
+GET {{ShopApi_HostAddress}}/api/goods/count-below-price?price=100
+
+### Get maximum producer checks
+GET {{ShopApi_HostAddress}}/api/sales/max-checks?producer=Samsung
+
+### Get maximum producer checks for Sony
+GET {{ShopApi_HostAddress}}/api/sales/max-checks?producer=Sony
+
+### Get checks for non-existing producer
+GET {{ShopApi_HostAddress}}/api/sales/max-checks?producer=Apple
+
+### Create department (modifies database)
+POST {{ShopApi_HostAddress}}/api/departments
+Content-Type: application/json
+
+{
+  "name": "Books",
+  "info": "Books and magazines"
+}
+
+### Register sale (modifies database)
+POST {{ShopApi_HostAddress}}/api/sales
+Content-Type: application/json
+
+{
+  "goodId": 3,
+  "checkNo": 1008,
+  "quantity": 2
+}
+
+### Decrease department prices (modifies database)
+PATCH {{ShopApi_HostAddress}}/api/departments/3/prices
+Content-Type: application/json
+
+{
+  "discount": 10
+}
+
+### SQL exception 50001
+PATCH {{ShopApi_HostAddress}}/api/departments/3/prices
+Content-Type: application/json
+
+{
+  "discount": -10
+}
+
+### SQL exception 50002
+PATCH {{ShopApi_HostAddress}}/api/departments/999/prices
+Content-Type: application/json
+
+{
+  "discount": 10
+}
+
+### SQL exception 50003
+POST {{ShopApi_HostAddress}}/api/sales
+Content-Type: application/json
+
+{
+  "goodId": 3,
+  "checkNo": 1008,
+  "quantity": -2
+}
+
+### SQL exception 50004
+POST {{ShopApi_HostAddress}}/api/sales
+Content-Type: application/json
+
+{
+  "goodId": 999,
+  "checkNo": 1009,
+  "quantity": 2
+}

@@ -1,0 +1,43 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+publish/
+
+# Test results
+TestResults/
+*.trx
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Logs
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Database files and backups
+*.mdf
+*.ndf
+*.ldf
+*.bak
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
